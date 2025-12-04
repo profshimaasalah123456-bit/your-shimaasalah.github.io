@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Marketing Agency - Digital Growth Experts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue: #007bff;
+            --primary-purple: #6f42c1;
+            --secondary-light: #f8f9fa;
+            --dark-text: #343a40;
+            --white: #ffffff;
+            --card-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        /* Reset and Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* Utility & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary-purple);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            color: #6c757d;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(111, 66, 193, 0.4);
+        }
+
+        /* 1. Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: color var(--transition-speed) ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-purple);
+        }
+        
+        /* 2. Hero Section */
+        #hero {
+            position: relative;
+            color: var(--white);
+            padding: 180px 0;
+            text-align: center;
+            overflow: hidden;
+            background-color: #343a40; /* Fallback BG */
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        /* image1.jpg (Hero background) is used here as a background image for better coverage */
+        .hero-background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35; /* Dark overlay for text readability */
+        }
+        
+        #hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        #hero p {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 3. Services Section */
+        #services {
+            background-color: var(--secondary-light);
+        }
+
+        .services-layout {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .services-illustration {
+            flex-basis: 40%;
+            /* image2.jpg (Services illustration) is used here */
+        }
+
+        .services-illustration img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .services-list {
+            flex-basis: 60%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .service-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* 4. Portfolio Section */
+        #portfolio {
+            background-color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .portfolio-item {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--white);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-info {
+            transform: translateY(0);
+        }
+
+        .portfolio-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .portfolio-info p {
+            font-weight: 300;
+        }
+
+        /* 5. Contact Section */
+        #contact {
+            background-color: var(--secondary-light);
+        }
+
+        .contact-layout {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .contact-form-container {
+            flex-basis: 55%;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .contact-illustration {
+            flex-basis: 45%;
+            /* image5.jpg (Contact illustration) is used here */
+        }
+        
+        .contact-illustration img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--card-radius);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* 6. Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--secondary-light);
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+        
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        footer a {
+            color: var(--primary-purple);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+        
+        footer a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .services-layout, .contact-layout, footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .services-illustration, .contact-illustration {
+                order: 1; /* Move illustration above text/form on mobile */
+                margin-bottom: 30px;
+            }
+
+            .services-list, .contact-form-container {
+                order: 2;
+                width: 100%;
+            }
+            
+            .contact-form-container {
+                padding: 30px 20px;
+            }
+            
+            #hero h1 {
+                font-size: 3rem;
+            }
+
+            #hero p {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            nav {
+                display: none; /* Hide navigation for simplicity in pure HTML/CSS mobile view */
+            }
+            
+            header .container {
+                justify-content: center;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            footer .container {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">Bright Marketing Agency</a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-background">
+             <img src="image1.jpg" alt="Digital marketing agency background banner" class="hero-background-image">
+        </div>
+
+        <div class="container">
+            <h1>Scale Your Brand with Data & Creativity</h1>
+            <p>We craft tailored digital strategies that deliver measurable growth and lasting impact.</p>
+            <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Our Growth Ecosystem</h2>
+            <p class="section-subtitle">A full suite of services designed for the modern digital landscape.</p>
+
+            <div class="services-layout">
+                <div class="services-illustration">
+                    <img src="image2.jpg" alt="Illustration of data and strategy">
+                </div>
+                
+                <div class="services-list">
+                    <div class="service-card">
+                        <span class="icon">📈</span>
+                        <h4>Strategic SEO</h4>
+                        <p>Dominate search rankings and capture high-intent organic traffic.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="icon">📢</span>
+                        <h4>Paid Media (PPC)</h4>
+                        <p>High-ROI ad campaigns across Google, Facebook, and industry-specific channels.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="icon">💬</span>
+                        <h4>Social Media Management</h4>
+                        <p>Engaging content and community building to turn followers into loyal customers.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="icon">🎨</span>
+                        <h4>Conversion-Focused Design</h4>
+                        <p>Web design and landing pages optimized for maximum visitor action.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Recent Success Stories</h2>
+            <p class="section-subtitle">See the quantifiable results we deliver for our diverse clientele.</p>
+
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-item">
+                    <img src="image3.jpg" alt="Case study image for a retail campaign">
+                    <div class="portfolio-info">
+                        <h4>Retail E-commerce Growth</h4>
+                        <p>Achieved 120% YoY Revenue Increase via Google Ads.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <img src="image4.jpg" alt="Case study image for a B2B lead generation project">
+                    <div class="portfolio-info">
+                        <h4>B2B Lead Generation Overhaul</h4>
+                        <p>Reduced Cost-Per-Lead (CPL) by 45% using targeted LinkedIn strategy.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Let's Discuss Your Project</h2>
+            <p class="section-subtitle">Ready to achieve your next big milestone? Contact us today.</p>
+
+            <div class="contact-layout">
+                
+                <div class="contact-form-container">
+                    <h3>Get Started</h3>
+                    <form action="#" method="POST" class="contact-form">
+                        <div>
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div>
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div>
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" required placeholder="Tell us about your company and marketing goals..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Proposal Request</button>
+                    </form>
+                </div>
+                
+                <div class="contact-illustration">
+                    <img src="image5.jpg" alt="Illustration of a team collaborating on a contact project">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Bright Marketing Agency. All rights reserved.</p>
+            <p>Connect with us on <a href="#">LinkedIn</a> | <a href="#">Twitter</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
